@@ -1,0 +1,47 @@
+# Build outputs
+bin/
+obj/
+build/
+dist/
+out/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Release archives and large binaries
+*.zip
+*.tar.gz
+*.7z
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets, keys, and local runtime data
+oc.txt
+key.txt
+*.keystore
+*.jks
+*.p12
+*.properties
+!android/gradle.properties
+cache/
+local_data/
+
+# Personal documents
+personal_notes/
+study_data/
+*.pdf
+*.hwp
+*.hwpx
+*.docx
