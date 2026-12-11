@@ -26,11 +26,25 @@ No GPL, LGPL, or AGPL libraries (such as MuPDF, mpv, or FFmpeg) are included in 
 - Maven POM: https://repo1.maven.org/maven2/com/google/zxing/core/3.5.4/core-3.5.4.pom
 - Notice: ZXing trademarks and logos are not used as LawPlayer branding.
 
-### Pretendard 1.3.9
-- Purpose: UI web font loaded via CDN inside the embedded WebView (`assets/panrye/index.html`)
-- Author: Kil Hyung-jin
-- License: SIL Open Font License 1.1 (OFL-1.1)
-- Source: https://github.com/orioncactus/pretendard
+### Fonts bundled in the app (`android/app/src/main/assets/fonts/`)
+All fonts below are licensed under the SIL Open Font License 1.1 (OFL-1.1). A copy of each license is included next to the font files (`OFL-*.txt`). The fonts are bundled unmodified and are not sold separately.
+
+- Pretendard 1.3.9 (`Pretendard-Regular/Medium/SemiBold/Bold.otf`)
+  - Purpose: App UI font and text box font
+  - Copyright (c) 2021, Kil Hyung-jin, with Reserved Font Name Pretendard
+  - Source: https://github.com/orioncactus/pretendard
+- Nanum Gothic (`NanumGothic-Regular/Bold/ExtraBold.ttf`), Nanum Myeongjo (`NanumMyeongjo-Regular/Bold/ExtraBold.ttf`), Nanum Pen Script (`NanumPenScript-Regular.ttf`)
+  - Purpose: PDF text box fonts
+  - Copyright (c) 2010, NHN Corporation, with Reserved Font Names Nanum, Naver Nanum, NanumGothic, NanumMyeongjo, NanumBrush, NanumPen
+  - Source: https://github.com/google/fonts (`ofl/nanumgothic`, `ofl/nanummyeongjo`, `ofl/nanumpenscript`)
+- Noto Sans KR (`NotoSansKR-VF.ttf`)
+  - Purpose: PDF text box font
+  - Copyright 2014-2021 Adobe, with Reserved Font Name 'Source'
+  - Source: https://github.com/google/fonts (`ofl/notosanskr`)
+- Noto Serif KR (`NotoSerifKR-VF.ttf`)
+  - Purpose: PDF text box font
+  - Copyright 2012 Google Inc.
+  - Source: https://github.com/google/fonts (`ofl/notoserifkr`)
 
 ### Android Platform APIs
 - `PdfRenderer`, `PdfDocument`, `Storage Access Framework`, `MediaStore`, `Android Keystore`, `MotionPredictor`

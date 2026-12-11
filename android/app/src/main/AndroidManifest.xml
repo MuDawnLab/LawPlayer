@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 판례 탭(판례보기 웹)과 AI 형광펜·판례 미리 준비가 사용자 PC의 판례보기에 물을 때 -->
+    <!-- 판례 조회, AI 분석, 선택적 PC 연동에 필요한 네트워크 권한 -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- AI 요청 처리 중 백그라운드 네트워크 유지용 포그라운드 서비스 및 알림·웨이크락 권한 -->
+    <!-- AI 요청 처리 중 백그라운드 네트워크 유지용 포그라운드 서비스 및 알림, 웨이크락 권한 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <!-- 연결이 끊겼을 때 기록에 '인터넷 길이 바뀌었는지·와이파이/VPN'만 남기려고요 -->
+    <!-- 네트워크 전환 및 연결 상태 진단용 권한 -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- 판례보기의 [그림] 칸에서 사진을 찍을 때, 카메라 앱이 있는지 보려고요 -->
+    <!-- 질문 사진 첨부 시 카메라 앱 탐색 -->
     <queries>
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
@@ -24,9 +24,9 @@
         android:name=".NoteApp"
         android:allowBackup="false"
         android:hardwareAccelerated="true"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
-        android:label="Law Player"
+        android:icon="@mipmap/${appIcon}"
+        android:roundIcon="@mipmap/${appIcon}"
+        android:label="${appLabel}"
         android:largeHeap="true"
         android:supportsRtl="false"
         android:theme="@style/AppTheme"
@@ -42,7 +42,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- ChatGPT 로그인을 마친 브라우저 화면의 [앱으로 돌아가기]가 이 앱을 다시 열어요(${appScheme}://chatgpt) -->
+            <!-- ChatGPT OAuth 완료 후 브라우저에서 앱으로 복귀하는 딥링크 -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -50,14 +50,14 @@
                 <data android:scheme="${appScheme}" android:host="chatgpt" />
             </intent-filter>
         </activity>
-        <!-- 카메라 앱이 찍은 사진을 쓸 자리(앱 캐시 cache/webcam). 밖으로 열어 두지 않고,
-             사진을 찍으라고 보낸 그 한 자리만 그 한 번 빌려 줘요. -->
+
         <!-- AI 요청 처리 중 실행되는 비공개 포그라운드 서비스 -->
         <service
             android:name=".AiService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
+        <!-- 카메라 촬영 임시 파일 공유 프로바이더 -->
         <provider
             android:name=".ShotProvider"
             android:authorities="${applicationId}.shots"

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NotePlayer"
+rootProject.name = "LawPlayer"
 include(":app")
